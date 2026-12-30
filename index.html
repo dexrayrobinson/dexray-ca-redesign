@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dexray Robinson · split-face concept</title>
+  <title>Dexray Robinson</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Narrow:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
   <style>
@@ -410,9 +410,9 @@ footer p { margin: 6px 0 0; color: var(--muted); }
 .split-nav {
   position: absolute;
   left: 0; right: 0; top: 0;
-  background: rgba(10,12,22,.55);
+  background: linear-gradient(180deg, rgba(6, 8, 18, .82), rgba(6, 8, 18, .58));
   border-bottom: 0;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
 }
 .split-nav .links a { color: #f6f1e7; }
 .split-nav .hire { color: #12100e !important; }
@@ -569,6 +569,181 @@ footer p { margin: 6px 0 0; color: var(--muted); }
   .half img, .caption { transition: none; }
 }
 
+
+/* One blended portrait */
+.blend {
+  position: relative;
+  width: 100%;
+  height: min(100svh, 56.25vw);
+  min-height: 420px;
+  overflow: hidden;
+  background: #0b1024;
+}
+.blend-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 54% 46%;
+}
+.hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  cursor: pointer;
+  width: 50%;
+}
+.hit.left { left: 0; }
+.hit.right { right: 0; }
+.hit:focus-visible { outline: 3px solid #f0c27a; outline-offset: -8px; }
+.glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.glow.left {
+  left: 0;
+  background: radial-gradient(ellipse at 35% 45%, rgba(120, 170, 255, .28), rgba(20, 40, 90, .08) 62%, transparent 78%);
+  box-shadow: inset 0 0 80px rgba(140, 180, 255, .18);
+}
+.glow.right {
+  right: 0;
+  background: radial-gradient(ellipse at 65% 48%, rgba(196, 22, 28, .16), rgba(196, 22, 28, .04) 60%, transparent 78%);
+  box-shadow: inset 0 0 70px rgba(180, 30, 28, .12);
+}
+.blend:has(.hit.left:hover) .glow.left,
+.blend:has(.hit.left:focus-visible) .glow.left { opacity: 1; }
+.blend:has(.hit.right:hover) .glow.right,
+.blend:has(.hit.right:focus-visible) .glow.right { opacity: 1; }
+.seam-soften {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54.7%;
+  width: min(18vw, 220px);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(8, 14, 36, 0) 0%,
+      rgba(16, 26, 58, .42) 30%,
+      rgba(150, 146, 142, .38) 50%,
+      rgba(236, 230, 216, .46) 70%,
+      rgba(243, 239, 228, 0) 100%);
+  mix-blend-mode: normal;
+  opacity: .85;
+}
+.seam-soften::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(20, 18, 16, .55) 0.7px, transparent 1.1px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.15) 32%, #000 52%, rgba(0,0,0,.7) 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.15) 32%, #000 52%, rgba(0,0,0,.7) 78%, transparent 100%);
+  opacity: .45;
+}
+@media (max-width: 760px) {
+  .blend {
+    height: min(72svh, 118vw);
+    min-height: 460px;
+  }
+  .blend-art { object-position: 54.5% 42%; }
+  .seam-soften { width: 28vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow { transition: none; }
+}
+
+
+/* Shared palette across the homepage */
+body { background: #0c1228; }
+.intro-band {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(120,160,230,.16), transparent 36%),
+    linear-gradient(90deg, #0c1228 0%, #121a36 46%, #efe8da 100%);
+  color: #f4efe6;
+  position: relative;
+}
+.intro-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(18,16,14,.28) 0.8px, transparent 1.15px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(90deg, transparent 42%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 100%);
+}
+.intro-band > * { position: relative; z-index: 1; }
+.intro-band .kicker { color: #f0c27a; }
+.intro-band .name b { color: #e23b32; }
+.intro-band .lede { color: #f3eadc; }
+.marquee {
+  background: #0a0f22;
+  color: #f4efe6;
+  border-top: 1px solid rgba(244,239,230,.16);
+  border-bottom: 1px solid rgba(244,239,230,.16);
+}
+.wave-band { background: #0a0f22; }
+.wave-band path { fill: #f3efe4; }
+.section.cream, .section.paper {
+  background-color: #f3efe4;
+  background-image: radial-gradient(circle, rgba(22, 18, 16, .11) 0.8px, transparent 1.15px);
+  background-size: 8px 8px;
+  color: #161310;
+}
+.section.paper { background-color: #ebe4d4; }
+.card {
+  background: rgba(255,252,246,.88);
+  border: 1.5px solid #1c1814;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 rgba(196, 22, 28, .18);
+}
+.card .num { color: #c4161c; }
+.stat { border-top-color: #161310; }
+.section.dark {
+  background-color: #0c1228;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.5px 1.5px at 72% 24%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 86% 70%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 48% 40%, rgba(240,194,122,.7), transparent);
+  color: #e7eefc;
+}
+.section.dark .kicker { color: #f0c27a; }
+.work-ribbon path { stroke: #f0c27a; }
+.thumb { border: 1.5px solid rgba(186, 206, 240, .45); }
+.t1 { background: linear-gradient(160deg, #3d5a9a, #121a36 72%); }
+.t2 { background: linear-gradient(200deg, #f0c27a, #24325c 78%); }
+.t3 { background: linear-gradient(140deg, #8fb0e6, #1a274c 68%, #0c1228); }
+.t4 { background: linear-gradient(180deg, #d5def4, #3a4f86 55%, #10182f); }
+.t5 { background: linear-gradient(220deg, #f6e2c8, #2a3c6e 74%); }
+.clip small { color: #f0c27a; }
+.clip em { color: #c5d0ea; }
+.contact-card {
+  background: #14110e;
+  color: #f3efe4;
+  border: 1.5px solid #161310;
+  border-radius: 4px;
+}
+.contact-card a { color: #c4161c; }
+footer {
+  background: #080c1a;
+  color: #f3efe4;
+}
+footer p { color: #c5d0ea; }
+
 </style>
 </head>
 <body>
@@ -583,27 +758,13 @@ footer p { margin: 6px 0 0; color: var(--muted); }
     </div>
   </nav>
 
-  <header class="split" id="top">
-    <a class="half left" href="music/" data-half="music">
-      <img src="assets/bleach-noir-candle.webp" alt="Bleach Noir, Dex's cartoon alter ego, blue-toned with locs and glasses, lit by a candle">
-      <span class="shade" aria-hidden="true"></span>
-      <span class="caption">
-        <span class="side">Left · creative</span>
-        <strong>Bleach Noir</strong>
-        <span class="go">music.dexray.ca</span>
-      </span>
-    </a>
-    <a class="half right" href="phillo/" data-half="phillo">
-      <img src="assets/red-hoodie-halftone.webp" alt="Dex in a red hoodie, black halftone ink portrait on cream">
-      <span class="shade" aria-hidden="true"></span>
-      <span class="caption">
-        <span class="side">Right · logical</span>
-        <strong>Red hoodie</strong>
-        <span class="go">phillo.dexray.ca</span>
-      </span>
-    </a>
-    <div class="seam" aria-hidden="true"></div>
-    <p class="split-name">Dexray Robinson</p>
+  <header class="blend" id="top">
+    <img class="blend-art" src="assets/split-face-blended.webp" alt="Portrait of Dexray Robinson">
+    <div class="seam-soften" aria-hidden="true"></div>
+    <a class="hit left" href="music/" aria-label="Music"></a>
+    <a class="hit right" href="phillo/" aria-label="Philosophy"></a>
+    <span class="glow left" aria-hidden="true"></span>
+    <span class="glow right" aria-hidden="true"></span>
   </header>
 
   <section class="intro-band" id="about">
@@ -636,7 +797,7 @@ footer p { margin: 6px 0 0; color: var(--muted); }
     </div>
   </div>
   <svg class="wave-band" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 28 C 180 68, 340 4, 540 30 S 860 70, 1080 26 S 1320 0, 1440 34 L 1440 72 L 0 72 Z" fill="#f6f1e7"/>
+    <path d="M0 28 C 180 68, 340 4, 540 30 S 860 70, 1080 26 S 1320 0, 1440 34 L 1440 72 L 0 72 Z" fill="#f3efe4"/>
   </svg>
 
   <section class="section cream" id="services">
@@ -721,19 +882,7 @@ footer p { margin: 6px 0 0; color: var(--muted); }
     }
   </script>
 
-  <script>
-    const coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-    document.querySelectorAll(".half").forEach((half) => {
-      half.addEventListener("click", (e) => {
-        if (!coarse) return;
-        if (!half.classList.contains("is-lit")) {
-          e.preventDefault();
-          document.querySelectorAll(".half").forEach((h) => h.classList.remove("is-lit"));
-          half.classList.add("is-lit");
-        }
-      });
-    });
-  </script>
+  
 
 </body>
 </html>

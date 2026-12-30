@@ -6,12 +6,11 @@ Live site repository, left unchanged: https://github.com/dexrayrobinson/dexrayro
 
 ## The idea
 
-The front page opens on a close-up split face that fills the hero. The two halves meet down the centre.
+The front page hero is one blended portrait of Dexray Robinson. It is a single image, not two pictures placed side by side. The left side of the face is drawn in his Bleach Noir style: cartoon line art, blue-toned skin, long locs, glasses, a deep navy night sky, the CN Tower, and candle glow. The right side is his red hoodie halftone style: black ink dots on cream, with the red hoodie as the only colour. The face itself is continuous across the middle.
 
-- **Left half, creative side.** Bleach Noir, Dex's cartoon alter ego: blue-toned skin, long locs, glasses, deep navy night, candle glow. This half links to the music hub.
-- **Right half, logical side.** Dex in the red hoodie, black halftone ink on cream, with the red hoodie as the only colour. This half links to the philosophy hub.
+Nothing on the page labels the halves or names either art style. Visitors see one face. The left half is an invisible link to the music hub, and the right half is an invisible link to the philosophy hub. People find out what each side leads to by clicking it.
 
-Hovering a half, or focusing it with the keyboard, lifts that half and dims the other. On a touch screen, the first tap makes the half react and the second tap opens it.
+Hovering a side, or focusing it with the keyboard, adds a subtle glow on that side only and shows a pointer cursor. The image itself never splits apart. A soft gradient and a halftone-dot overlay sit on the centre seam so the night background dissolves into the cream dots instead of meeting at a hard edge.
 
 In this preview the halves link to the local folders `music/` and `phillo/`, so the preview works on GitHub Pages. On the real domains those destinations are https://music.dexray.ca and https://phillo.dexray.ca.
 
@@ -32,7 +31,7 @@ The colour of each half comes from the art, not from those picks:
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Split-face hero, then the existing portfolio sections: services, featured clips, contact. |
+| `index.html` | One blended portrait as the hero, with invisible left and right links, then the existing portfolio sections: services, featured clips, contact. |
 | `music/index.html` | music.dexray.ca hub. Floating-over-Toronto art as the backdrop. Side-by-side player: rap catalog on the left, Suno R&B versions on the right, lyrics in the centre. Clicking a rap track loads its matching R&B slot and lyrics. |
 | `phillo/index.html` | phillo.dexray.ca shell. Red hoodie portrait, empty writing slots. No essays or quotes. |
 
@@ -46,8 +45,9 @@ The colour of each half comes from the art, not from those picks:
 
 Web copies live in `assets/`:
 
-- `bleach-noir-candle.webp` — left half of the split face
-- `red-hoodie-halftone.webp` — right half of the split face, and the philosophy portrait
+- `split-face-blended.webp` — the single blended hero portrait
+- `red-hoodie-halftone.webp` — philosophy portrait
+- `bleach-noir-candle.webp` — music hub artwork
 - `bleach-noir-floating-wide.webp` — music hub backdrop
 - `bleach-noir-candle.webp`, `bleach-noir-bedroom.webp` — music hub night studies
 - `bleach-noir-rooftop.mp4` — rooftop loop, converted from the 4 MB GIF
